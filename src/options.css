@@ -1,0 +1,162 @@
+:root {
+  color-scheme: light dark;
+  --secondary: color-mix(in srgb, CanvasText 75%, Canvas);
+  --divider: color-mix(in srgb, CanvasText 15%, Canvas);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The padding keeps the focus ring of a control at the edge inside the panel. */
+body {
+  margin: 0;
+  padding: 4px;
+  background: Canvas;
+  color: CanvasText;
+  font: 14px/1.45 system-ui;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+#intro {
+  margin-bottom: 16px;
+  color: var(--secondary);
+}
+
+/* The labels and every row share these columns: site, container, Forget. */
+#list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 38%, 240px) auto;
+  column-gap: 12px;
+}
+
+#labels,
+#rules,
+#rules li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+#labels {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--divider);
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+#rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#rules li {
+  padding: 10px 0;
+}
+
+#rules li + li {
+  border-top: 1px solid var(--divider);
+}
+
+.site {
+  overflow-wrap: anywhere;
+}
+
+/* The icon or the warning in one slot, kept empty for "Default". */
+.chooser {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+}
+
+.icon,
+.warn {
+  grid-area: 1 / 1;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.warn {
+  line-height: 16px;
+  text-align: center;
+  color: var(--secondary);
+}
+
+.chooser select {
+  grid-area: 1 / 2;
+  width: 100%;
+}
+
+select,
+button {
+  min-height: 32px;
+  font: inherit;
+}
+
+button {
+  padding: 0 12px;
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+
+button:hover {
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+}
+
+/* CanvasText, the page's own text color, contrasts with Canvas in light and dark. Highlight (macOS's pale selection
+   color) and AccentColor (the user's accent, yellow among them) can fall under 3:1 against Canvas. */
+:focus-visible {
+  outline: 2px solid CanvasText;
+  outline-offset: 2px;
+}
+
+/* A row's hint and error, under its chooser and Forget. */
+#rules p {
+  grid-column: 2 / -1;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+#rules p.error {
+  color: CanvasText;
+}
+
+#rules p.error::before {
+  content: "\26A0\FE0E\A0" / "";
+}
+
+#empty p + p {
+  margin-top: 4px;
+  color: var(--secondary);
+}
+
+#failed button {
+  margin-top: 8px;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

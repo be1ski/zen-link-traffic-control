@@ -1,0 +1,23 @@
+[
+  {
+    "namespace": "zenLinkTrafficControl",
+    "functions": [
+      { "name": "getState", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "setRule",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "site", "type": "string" },
+          { "name": "userContextId", "type": "integer", "minimum": 0 }
+        ]
+      },
+      {
+        "name": "deleteRule",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "site", "type": "string" }]
+      }
+    ]
+  }
+]

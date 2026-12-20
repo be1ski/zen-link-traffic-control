@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Remembered sites</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <h1>Remembered sites</h1>
+  <p id="intro">Choose a container for links from other apps. Changes save automatically.</p>
+  <div id="list" hidden>
+    <div id="labels"><span>Site</span><span>Container</span></div>
+    <ul id="rules"></ul>
+  </div>
+  <section id="empty" hidden>
+    <p tabindex="-1">No sites yet.</p>
+    <p>In Little Zen, click the container button in the address bar and choose a container. The site is remembered with it.</p>
+  </section>
+  <section id="failed" hidden>
+    <p>Couldn't load settings.</p>
+    <button type="button" id="retry">Retry</button>
+  </section>
+  <section id="off" hidden>
+    <p>The add-on can't work while <code>extensions.experiments.enabled</code> is false. Set it to true in <code>about:config</code>, then turn the add-on off and on again.</p>
+  </section>
+  <div id="status" role="status"></div>
+</body>
+</html>

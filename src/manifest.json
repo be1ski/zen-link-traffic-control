@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "Zen Link Traffic Control",
+  "version": "1.0.0",
+  "description": "Make Little Zen in Zen Browser remember the container you pick for each site, like Little Arc.",
+  "homepage_url": "https://github.com/be1ski/zen-link-traffic-control",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zen-link-traffic-control@be1ski",
+      "update_url": "https://github.com/be1ski/zen-link-traffic-control/releases/latest/download/updates.json"
+    }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": false, "browser_style": false },
+  "experiment_apis": {
+    "zenLinkTrafficControl": {
+      "schema": "schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "script": "parent.js",
+        "paths": [["zenLinkTrafficControl"]],
+        "events": ["startup"]
+      }
+    }
+  }
+}
